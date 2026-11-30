@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal Clicker — Python in the browser</title>
+  <meta name="description" content="Play the real terminal_clicker.py in a browser terminal. Python runs on Pyodide inside xterm.js; msvcrt and save.json are shimmed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="terminal" aria-label="Terminal emulator running terminal_clicker.py"></main>
+
+  <noscript>
+    <p>Terminal Clicker needs JavaScript to run Python in the terminal.</p>
+  </noscript>
+
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

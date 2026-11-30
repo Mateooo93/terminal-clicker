@@ -1,10 +1,7 @@
 import os        
-import sys       
 import time        
-import csv   
 import json   
 import random    
-import threading  
 import msvcrt
 
 def save(data):
@@ -157,10 +154,13 @@ if answer == "y":
             five_held = False
         if time.time() - last_tick >= tick_rate:
             save_count += 1
-            if data["wood"] >= 1 and data["sugar"] >= 2:
-                data["popsicles"] += 1
-                data["wood"] -= 1
-                data["sugar"] -= 2
+            if data["machines"] >= 1:
+                for i in range(1 ,data["machines"]):
+                    if data["wood"] >= 1 and data["sugar"] >= 2:
+                        data["popsicles"] += 1
+                        data["wood"] -= 1
+                        data["sugar"] -= 2
+
             warning = ""
             last_tick += tick_rate
             multiplier = random.randint(1, 3)

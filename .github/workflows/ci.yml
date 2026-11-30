@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Byte-compile Python
+        run: python -m py_compile terminal_clicker.py
+      - name: Check terminal script
+        run: node --check demo/terminal.js
+      - name: Check Python worker
+        run: node --check demo/python-worker.mjs
