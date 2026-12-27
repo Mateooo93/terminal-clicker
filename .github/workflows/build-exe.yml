@@ -1,0 +1,33 @@
+name: Build EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+      - name: Build exe
+        run: python -m PyInstaller --onefile --name terminal-clicker terminal_clicker.py
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: terminal-clicker-exe
+          path: dist/terminal-clicker.exe
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create ${{ github.ref_name }} dist/terminal-clicker.exe --generate-notes
