@@ -160,7 +160,6 @@ if answer == "y":
                         data["popsicles"] += 1
                         data["wood"] -= 1
                         data["sugar"] -= 2
-
             warning = ""
             last_tick += tick_rate
             multiplier = random.randint(1, 3)

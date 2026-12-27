@@ -1,29 +1,10 @@
 # Terminal Clicker
 
-A popsicle-tycoon clicker that runs entirely in the terminal. Craft popsicles by
-hand, set your price, ride the demand curve, and watch the money tick up.
+A popsicle-tycoon clicker that runs entirely in the terminal. 
+buy resources, make popsicles, and sell them for a profit.
+You can also buy machines that make the popsicles for you.
 
 [![CI](https://github.com/Mateooo93/terminal-clicker/actions/workflows/ci.yml/badge.svg)](https://github.com/Mateooo93/terminal-clicker/actions/workflows/ci.yml)
-
-## Play in your browser
-
-**<https://mateooo93.github.io/terminal-clicker/>**
-
-The GitHub Pages build runs your actual `terminal_clicker.py` on Python 3.14
-via [Pyodide](https://pyodide.org/) inside an [xterm.js](https://xtermjs.org/)
-terminal. Type:
-
-```sh
-python terminal_clicker.py
-```
-
-`msvcrt`, `cls`, `input`, and `save.json` are shimmed to the browser keyboard,
-ANSI screen clears, and `localStorage`. The Python source is the same file
-committed at the repo root; the Pages workflow copies it into the site. The
-first load downloads the Python runtime (~13 MB). `help` lists the shell
-commands (`python terminal_clicker.py`, `reset`, `help`). A small service worker
-enables cross-origin isolation, which the Python worker needs to read the
-terminal keyboard.
 
 ```
 press SPACE to make a popsicle
@@ -37,9 +18,7 @@ Popsicle machines: 8 ( 8 /s)
 ## Requirements
 
 - Python 3
-- Windows (the game uses `msvcrt` for non-blocking key input and `cls` to redraw)
-
-No third-party packages.
+- Windows 
 
 ## Run
 
@@ -59,16 +38,18 @@ directory; delete that file to start over.
 | `2`       | Buy 25 sugar (price drifts)                               |
 | `3`       | Lower popsicle price by $0.20 — demand rises              |
 | `4`       | Raise popsicle price by $0.20 — demand falls              |
-| `5`       | Buy a popsicle machine (+1 auto-craft/s, 1.2× price each)  |
+| `5`       | Buy a popsicle machine (each costs 1.2× the previous one) |
 | `Q`/`Esc` | Save and quit                                             |
 
 ## Mechanics
 
-- You start with $0, 10 wood and 20 sugar; each popsicle takes 1 wood and 2 sugar.
-- Once per second the shop auto-crafts a popsicle when resources allow, plus one
-  per machine, then customers buy up to `demand × 1–3` popsicles at your price.
-- Every $0.20 change in price shifts demand by 10% per step from its starting
-  value. Demand is clamped between 1% and 100%.
-- Wood and sugar prices change on roughly one third of ticks, drifting within
-  ±$5 and ±$4 of their base prices.
+- You start with $0, 10 wood and 20 sugar, each popsicle takes 1 wood and 2 sugar.
+
+- Every $0.20 change in price shifts demand by 10% 
+
+- Wood and sugar prices change on roughly one third of ticks, and varie from -5 to +5 for logs and -4 to +4 for sugar
+
 - The game autosaves every 10 seconds and on quit.
+
+
+Updates to come!
