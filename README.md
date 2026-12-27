@@ -4,7 +4,6 @@ A popsicle-tycoon clicker that runs entirely in the terminal.
 buy resources, make popsicles, and sell them for a profit.
 You can also buy machines that make the popsicles for you.
 
-[![CI](https://github.com/Mateooo93/terminal-clicker/actions/workflows/ci.yml/badge.svg)](https://github.com/Mateooo93/terminal-clicker/actions/workflows/ci.yml)
 
 ```
 press SPACE to make a popsicle
